@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Resonance is an independent player for Apple Music on Mac. Follow timed lyrics, jump to a line and shape your mix with Keep and Skip.">
+<title>Resonance for Mac</title>
+<link rel="canonical" href="https://tom0dots.github.io/resonance-mac/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%232e203d'/%3E%3Cpath d='M8 18v5m6-10v15m6-20v24m6-18v12m6-9v6' stroke='%23ffd5b2' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}html{background:#11111d;color:#fff9f4;font:100% -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;scroll-behavior:smooth}
+body{position:relative;margin:0;isolation:isolate;min-height:100vh;background:radial-gradient(ellipse at 5% 3%,#572e3a77,transparent 48%),radial-gradient(ellipse at 94% 54%,#44357955,transparent 51%),linear-gradient(135deg,#201722,#11111c 74%);overflow-wrap:break-word}
+body:before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:70vh;pointer-events:none;background:radial-gradient(ellipse at 65% 20%,#e27a5a18,transparent 46%)}
+a,button{color:inherit;text-underline-offset:.25em;cursor:pointer}a{text-decoration-color:#fff5}a:hover{color:#ffdbbc}button{font:inherit;background:none;border:0;padding:0}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #ffc294;outline-offset:5px}
+.wrap{max-width:1390px;width:87%;margin:auto}.serif,h1,h2{font-family:Baskerville,"Iowan Old Style","Palatino Linotype",Georgia,serif}
+header,footer,.brand,figcaption,.row,button,nav{display:flex;align-items:center}header,footer,figcaption{justify-content:space-between}
+header{padding:2rem 0;border-bottom:1px solid #fff2}.brand{font-weight:700;font-style:italic;gap:.52rem;font-size:1.65rem;letter-spacing:-.04em}.brand svg{color:#ffbd9e;width:1.75rem}
+nav{gap:2rem;font-size:.95rem;color:#f1e4e6}nav a{text-decoration:none}.hero{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6.2fr);align-items:center;gap:5.8%;padding:clamp(4rem,8vw,8.8rem) 0}
+.kicker{color:#ffc09e;font-size:.83rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600}
+h1{font-size:clamp(4.2rem,7.15vw,7.4rem);line-height:.96;font-weight:400;margin:.29em 0 .33em;letter-spacing:-.055em}em{color:#ffd3b3;font-weight:400}
+p{font-size:clamp(1rem,1.42vw,1.21rem);color:#eadfe4;line-height:1.57;margin:0;max-width:35em}.lead p{max-width:23em}
+.primary{display:inline-flex;justify-content:center;font-size:1rem;gap:.7rem;background:linear-gradient(120deg,#fff7ee,#ffcfb0);box-shadow:0 8px 32px #ffbc9924,inset 0 1px 1px white;padding:.91rem 1.4rem;color:#301c26;border-radius:10rem;margin-top:1.85rem;font-weight:600}.primary:hover{filter:brightness(1.07)}.primary svg{width:1.1rem}
+figure{margin:0;position:relative}.window{display:block;width:100%;position:relative;border-radius:clamp(.9rem,1.9vw,1.55rem);overflow:hidden;box-shadow:0 22px 65px #08061c80,0 0 68px #e69a991c;background:linear-gradient(135deg,#c77b67,#554283);isolation:isolate}
+.window:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px #ffefe75c}
+video{display:block;width:100%;height:auto;aspect-ratio:1072/686}figcaption{font-size:.88rem;color:#ded1df;margin-top:1.2rem;gap:1rem}.sample{color:#dfd7e3;letter-spacing:.01em}.play{gap:.56rem;color:#ffe5d4;font-weight:600}.play svg{width:1rem}
+#lyrics{padding:3rem 0 4rem;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6.2fr);gap:5.8%;border-top:1px solid #fff2}h2{margin:0;font-size:clamp(2.3rem,3.6vw,3.8rem);font-weight:400;line-height:1;letter-spacing:-.05em}
+details{border-bottom:1px solid #fff2}details:first-child summary{padding-top:.38rem}summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:1em;padding:1.35rem 0;font-weight:500;font-size:1.08rem;line-height:1.35;list-style:none}summary::-webkit-details-marker{display:none}summary:after{content:"+";font-size:1.4rem;color:#ffd1b4}details[open] summary:after{content:"−"}details p{font-size:1rem;padding:0 0 1.38rem;color:#ded6e3}strong{color:#fff4eb}
+footer{font-size:.9rem;color:#c2b9cb;padding:0 0 2.35rem;flex-wrap:wrap;gap:.8rem}
+@media(max-width:890px){.wrap{width:min(88%,660px)}header{padding:1.45rem 0}.hero,#lyrics{grid-template-columns:1fr;gap:2.6rem}.hero{padding:3.2rem 0}.lead p{max-width:32em}h1{font-size:clamp(3.65rem,11vw,5.4rem)}h1 br{display:none}#lyrics{padding:2.75rem 0}.primary{margin-top:1.4rem}}
+@media(max-width:510px){.brand{font-size:1.38rem}.brand svg{width:1.5rem}nav{gap:1rem;font-size:.88rem}nav a:last-child{display:none}figcaption{font-size:.83rem}.hero{gap:2.1rem}h1 br{display:block}#lyrics{gap:2rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div class="brand serif"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.7" aria-hidden="true"><path d="M3 13v6m6.5-11v16M16 3v26m6.5-19v12M29 13v6"/></svg>Resonance</div>
+ <nav aria-label="Project"><a href="#lyrics">Lyrics &amp; privacy</a><a href="https://github.com/toM0dots/resonance-mac/issues">Support</a></nav>
+</header>
+<main>
+<section class="hero" aria-labelledby="intro">
+ <div class="lead">
+  <div class="kicker">Mac player &nbsp;·&nbsp; v0.19.1</div>
+  <h1 id="intro">Follow<br> <em>the lyrics.</em></h1>
+  <p>Play Apple Music on your Mac. Click a line to hear it again, watch the light shift with the mood, and shape your next song with Keep or Skip.</p>
+  <button class="primary" id="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></svg><span aria-live="polite">Copy project URL</span></button>
+  <p id="address" hidden></p>
+ </div>
+ <figure>
+  <div class="window"><video width="1072" height="686" muted playsinline preload="auto" aria-label="A sample song with lines scrolling and words lighting up in the Mac player" src="player.mp4"></video></div>
+  <figcaption><span class="sample">Sample track · Silent preview</span><button class="play" id="play"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path id="icon" d="M3 1L15 8 3 15Z"/></svg><span>Play preview</span></button></figcaption>
+ </figure>
+</section>
+<section id="lyrics" aria-labelledby="privacy">
+ <h2 id="privacy">Lyrics &amp; privacy</h2>
+ <div>
+  <details open><summary>How do I turn on synced lyrics?</summary><p>In Resonance, open <strong>Mix → Lyrics and Timing</strong>. Paste this page’s URL into <strong>Public project URL</strong> and choose <strong>Save and enable</strong>. Play a song to check for a match. For offline timing, open a local LRC file.</p></details>
+  <details><summary>What does LRCLIB receive?</summary><p>Resonance looks for embedded timing first. With automatic lyrics on, a lookup can send the song title, artist, album, duration, app version and project URL to <a href="https://lrclib.net/docs">LRCLIB</a>. Audio, Apple credentials, listening history and sensor data stay out of these requests. Turn off automatic lyrics in the same menu at any time.</p></details>
+  <details><summary>What if the words are early or late?</summary><p>Use <strong>Earlier</strong> or <strong>Later</strong> to adjust the current song in quarter-second steps. Click a line to jump to its start. Individual words light up when the lyrics include word timestamps. Some recordings have no timed match.</p></details>
+ </div>
+</section>
+</main>
+<footer><span>Resonance · Independent project for macOS 14 and later</span><a href="https://github.com/toM0dots/resonance-mac/issues">Report an issue</a></footer>
+</div>
+<script>
+const video=document.querySelector("video"),play=document.querySelector("#play"),copy=document.querySelector("#copy");
+function reflect(){
+ const playing=!video.paused&&!video.ended;
+ play.querySelector("span").textContent=playing?"Pause preview":video.ended?"Replay preview":"Play preview";
+ document.querySelector("#icon").setAttribute("d",playing?"M3 1H7V15H3ZM10 1H14V15H10Z":"M3 1L15 8 3 15Z");
+}
+for(const event of ["playing","pause","ended"])video.addEventListener(event,reflect);
+function run(){video.play().catch(()=>{video.controls=true;reflect()})}
+play.onclick=()=>{if(video.paused||video.ended)run();else video.pause()};
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches)run();
+const address=document.querySelector("link[rel=canonical]").href;
+let reset;
+copy.onclick=async()=>{
+ const label=copy.querySelector("span");
+ try{
+  await navigator.clipboard.writeText(address);
+  label.textContent="Copied";
+  clearTimeout(reset);
+  reset=setTimeout(()=>label.textContent="Copy project URL",2300);
+ }catch{
+  const box=document.querySelector("#address");
+  box.hidden=false;box.textContent=address;
+  const selection=getSelection();selection.removeAllRanges();selection.selectAllChildren(box);
+  label.textContent="Select project URL";
+ }
+};
+</script>
+</body>
+</html>
